@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Code Crew Library</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:#f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        header{
+            background:#003366;
+            padding:15px;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .logout-btn{
+            background:red;
+            padding:10px 20px;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body onload="loadData()">
+
+<header>
+    <h2>📚 Code Crew Library Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>User Details</h3>
+        <p><b>Email:</b> <span id="emailDisplay"></span></p>
+        <p><b>Membership:</b> Premium User</p>
+        <p><b>Books Issued:</b> 4</p>
+    </div>
+
+    <div class="card">
+        <h3>Your Activity</h3>
+        <p>✔ Borrowed: Atomic Habits</p>
+        <p>✔ Borrowed: The Alchemist</p>
+        <p>✔ Returned: Sapiens</p>
+    </div>
+</div>
+
+<script>
+function loadData(){
+    let user = localStorage.getItem("loggedInUser");
+    if(!user){
+        window.location.href = "login.html";
+        return;
+    }
+    document.getElementById("emailDisplay").innerText = user;
+}
+
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

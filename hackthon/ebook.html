@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Library - Code Crew Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+        background:linear-gradient(135deg,#667eea,#764ba2);
+        min-height:100vh;
+        color:white;
+    }
+
+    header{
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+        padding:20px 30px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        color:white;
+        box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:15px;
+    }
+
+    nav ul li a{
+        color:white;
+        padding:10px 18px;
+        border-radius:25px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    nav ul li a:hover{
+        background:rgba(255,255,255,0.2);
+    }
+
+    .active{
+        background:rgba(255,255,255,0.25) !important;
+    }
+
+    .container{
+        max-width:1300px;
+        margin:40px auto;
+        padding:20px;
+    }
+
+    h1{
+        font-size:32px;
+        margin-bottom:20px;
+        position:relative;
+        display:inline-block;
+    }
+
+    h1::after{
+        content:'';
+        position:absolute;
+        bottom:-5px;
+        left:0;
+        width:60px;height:4px;
+        background:linear-gradient(90deg,#ffd700,#ffaa00);
+        border-radius:2px;
+    }
+
+    .search-bar input{
+        width:100%;
+        padding:15px 20px;
+        border-radius:40px;
+        border:none;
+        font-size:16px;
+        color:#333;
+        margin-top:20px;
+    }
+
+    .category-row{
+        display:flex;
+        gap:15px;
+        margin:25px 0;
+        flex-wrap:wrap;
+    }
+
+    .cat-btn{
+        padding:10px 22px;
+        background:rgba(255,255,255,0.2);
+        border-radius:25px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .cat-btn:hover{
+        background:rgba(255,255,255,0.3);
+        transform:translateY(-3px);
+    }
+
+    .ebooks-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+        gap:30px;
+        margin-top:30px;
+    }
+
+    .ebook-card{
+        background:white;
+        color:#333;
+        border-radius:15px;
+        padding:20px;
+        text-align:center;
+        box-shadow:0 8px 25px rgba(0,0,0,0.25);
+        transition:0.3s;
+    }
+
+    .ebook-card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    .ebook-card img{
+        width:140px;
+        height:180px;
+        object-fit:cover;
+        border-radius:10px;
+        margin-bottom:12px;
+    }
+
+    .ebook-title{
+        font-size:16px;
+        font-weight:600;
+        margin-bottom:5px;
+    }
+
+    .ebook-author{
+        font-size:14px;
+        color:#666;
+        margin-bottom:15px;
+    }
+
+    .btn-row{
+        display:flex;
+        justify-content:center;
+        gap:10px;
+        margin-top:10px;
+    }
+
+    .btn{
+        padding:8px 16px;
+        font-size:14px;
+        text-decoration:none;
+        border-radius:20px;
+        transition:0.3s;
+        color:white;
+    }
+
+    .read-btn{
+        background:#764ba2;
+    }
+
+    .read-btn:hover{
+        background:#5e3c87;
+    }
+
+    .download-btn{
+        background:#667eea;
+    }
+
+    .download-btn:hover{
+        background:#4f5fc7;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div id="logo" style="font-size:26px;font-weight:700;">📚 CODE CREW LIBRARY</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="issue.html">Issued Books</a></li>
+            <li><a href="ebook.html" class="active">E-Library</a></li>
+            <li><a href="help1.html">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile">
+        <a href="dashboard.html" style="color:white;text-decoration:none;">
+            <img src="logo.jpg" style="width:35px;height:35px;border-radius:50%;margin-right:10px;">
+            CODE CREW
+        </a>
+    </div>
+</header>
+
+<div class="container">
+
+    <h1>E-Library</h1>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search eBooks, authors, or genres...">
+    </div>
+
+    <div class="category-row">
+        <div class="cat-btn">All</div>
+        <div class="cat-btn">Programming</div>
+        <div class="cat-btn">Science</div>
+        <div class="cat-btn">Novel</div>
+        <div class="cat-btn">Education</div>
+        <div class="cat-btn">Business</div>
+        <div class="cat-btn">Self-Help</div>
+    </div>
+
+    <div class="ebooks-grid">
+
+        <!-- eBook 1 -->
+        <div class="ebook-card">
+            <img src="https://covers.openlibrary.org/b/id/10521270-L.jpg">
+            <div class="ebook-title">The Hobbit</div>
+            <div class="ebook-author">J. R. R. Tolkien</div>
+            <div class="btn-row">
+                <a href="#" class="btn read-btn">📖 Read</a>
+                <a href="#" class="btn download-btn">⬇ Download</a>
+            </div>
+        </div>
+
+        <!-- eBook 2 -->
+        <div class="ebook-card">
+            <img src="https://covers.openlibrary.org/b/id/240727-L.jpg">
+            <div class="ebook-title">Pride & Prejudice</div>
+            <div class="ebook-author">Jane Austen</div>
+            <div class="btn-row">
+                <a href="#" class="btn read-btn">📖 Read</a>
+                <a href="#" class="btn download-btn">⬇ Download</a>
+            </div>
+        </div>
+
+        <!-- eBook 3 -->
+        <div class="ebook-card">
+            <img src="https://covers.openlibrary.org/b/id/8231996-L.jpg">
+            <div class="ebook-title">The Alchemist</div>
+            <div class="ebook-author">Paulo Coelho</div>
+            <div class="btn-row">
+                <a href="#" class="btn read-btn">📖 Read</a>
+                <a href="#" class="btn download-btn">⬇ Download</a>
+            </div>
+        </div>
+
+        <!-- eBook 4 -->
+        <div class="ebook-card">
+            <img src="https://covers.openlibrary.org/b/id/11153284-L.jpg">
+            <div class="ebook-title">Atomic Habits</div>
+            <div class="ebook-author">James Clear</div>
+            <div class="btn-row">
+                <a href="#" class="btn read-btn">📖 Read</a>
+                <a href="#" class="btn download-btn">⬇ Download</a>
+            </div>
+        </div>
+
+        <!-- eBook 5 -->
+        <div class="ebook-card">
+            <img src="https://covers.openlibrary.org/b/id/8226191-L.jpg">
+            <div class="ebook-title">A Brief History of Time</div>
+            <div class="ebook-author">Stephen Hawking</div>
+            <div class="btn-row">
+                <a href="#" class="btn read-btn">📖 Read</a>
+                <a href="#" class="btn download-btn">⬇ Download</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

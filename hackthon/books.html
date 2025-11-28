@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books - Code Crew Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    *{
+        margin:0;padding:0;box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        min-height:100vh;
+        color:white;
+    }
+
+    header{
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+        padding:20px 30px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        color:white;
+        box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    header a{
+        color:white;
+        text-decoration:none;
+    }
+
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:15px;
+    }
+
+    nav ul li a{
+        color:white;
+        padding:10px 18px;
+        border-radius:25px;
+        transition:0.3s;
+    }
+
+    nav ul li a:hover{
+        background:rgba(255,255,255,0.2);
+    }
+
+    .container{
+        max-width:1300px;
+        margin:40px auto;
+        padding:10px;
+    }
+
+    h1{
+        font-size:34px;
+        margin-bottom:20px;
+        position:relative;
+        display:inline-block;
+    }
+
+    h1::after{
+        content:'';
+        position:absolute;
+        left:0;bottom:-5px;
+        width:60px;height:4px;
+        background:linear-gradient(90deg,#ffd700,#ff9900);
+        border-radius:2px;
+    }
+
+    .search-bar input{
+        width:100%;
+        padding:15px 20px;
+        margin:20px 0;
+        border-radius:40px;
+        border:none;
+        font-size:16px;
+        color:#333;
+    }
+
+    .filter-row{
+        display:flex;
+        gap:15px;
+        margin:20px 0;
+        flex-wrap:wrap;
+    }
+
+    .filter-btn{
+        padding:10px 20px;
+        background:rgba(255,255,255,0.2);
+        border-radius:20px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .filter-btn:hover{
+        background:rgba(255,255,255,0.3);
+        transform:translateY(-3px);
+    }
+
+    .books-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:25px;
+        margin-top:30px;
+    }
+
+    .book-card{
+        background:white;
+        color:#333;
+        border-radius:15px;
+        padding:20px;
+        text-align:center;
+        box-shadow:0 8px 25px rgba(0,0,0,0.2);
+        transition:0.3s;
+    }
+
+    .book-card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 12px 35px rgba(0,0,0,0.3);
+    }
+
+    .book-card img{
+        width:120px;height:160px;
+        object-fit:cover;
+        border-radius:10px;
+        margin-bottom:15px;
+    }
+
+    .book-title{
+        font-size:16px;
+        font-weight:600;
+    }
+
+    .author{
+        font-size:14px;
+        color:#666;
+        margin:5px 0 10px;
+    }
+
+    .btn-view{
+        display:inline-block;
+        margin-top:8px;
+        padding:8px 18px;
+        background:linear-gradient(135deg,#667eea,#764ba2);
+        color:white;
+        border-radius:20px;
+        text-decoration:none;
+        font-size:14px;
+        transition:0.3s;
+    }
+
+    .btn-view:hover{
+        background:linear-gradient(135deg,#764ba2,#667eea);
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div id="logo" style="font-size:26px;font-weight:700;">📚 CODE CREW LIBRARY</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html" style="background:rgba(255,255,255,0.2);">Books</a></li>
+            <li><a href="issue.html">Issued Books</a></li>
+            <li><a href="ebook.html">E-Library</a></li>
+            <li><a href="help1.html">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile">
+        <a href="dashboard.html" style="color:white; text-decoration:none;">
+            <img src="logo.jpg" style="width:35px;height:35px;border-radius:50%;margin-right:10px;">
+            CODE CREW
+        </a>
+    </div>
+</header>
+
+<div class="container">
+    
+    <h1>All Books</h1>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search books, authors, genres...">
+    </div>
+
+    <div class="filter-row">
+        <div class="filter-btn">All</div>
+        <div class="filter-btn">Science</div>
+        <div class="filter-btn">Technology</div>
+        <div class="filter-btn">History</div>
+        <div class="filter-btn">Arts</div>
+        <div class="filter-btn">Fiction</div>
+        <div class="filter-btn">Romance</div>
+    </div>
+
+    <div class="books-grid">
+
+        <!-- Book 1 -->
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/8226191-L.jpg">
+            <div class="book-title">A Brief History of Time</div>
+            <div class="author">Stephen Hawking</div>
+            <a href="#" class="btn-view">View Details</a>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/10521270-L.jpg">
+            <div class="book-title">The Hobbit</div>
+            <div class="author">J. R. R. Tolkien</div>
+            <a href="#" class="btn-view">View Details</a>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/240727-L.jpg">
+            <div class="book-title">Pride and Prejudice</div>
+            <div class="author">Jane Austen</div>
+            <a href="#" class="btn-view">View Details</a>
+        </div>
+
+        <!-- Book 4 -->
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/11153284-L.jpg">
+            <div class="book-title">Atomic Habits</div>
+            <div class="author">James Clear</div>
+            <a href="#" class="btn-view">View Details</a>
+        </div>
+
+        <!-- Book 5 -->
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/8231996-L.jpg">
+            <div class="book-title">The Alchemist</div>
+            <div class="author">Paulo Coelho</div>
+            <a href="#" class="btn-view">View Details</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

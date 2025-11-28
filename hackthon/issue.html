@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issued Books - Code Crew Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+        background:linear-gradient(135deg,#667eea,#764ba2);
+        min-height:100vh;
+        color:white;
+    }
+
+    header{
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+        padding:20px 30px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        color:white;
+        box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:15px;
+    }
+
+    nav ul li a{
+        color:white;
+        padding:10px 18px;
+        border-radius:25px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    nav ul li a:hover{
+        background:rgba(255,255,255,0.2);
+    }
+
+    .active{
+        background:rgba(255,255,255,0.25) !important;
+    }
+
+    .container{
+        max-width:1200px;
+        margin:40px auto;
+        padding:10px;
+    }
+
+    h1{
+        font-size:32px;
+        margin-bottom:20px;
+        display:inline-block;
+        position:relative;
+    }
+
+    h1::after{
+        content:'';
+        position:absolute;
+        left:0;bottom:-5px;
+        width:60px;height:4px;
+        background:linear-gradient(90deg,#ffd700,#ffaa00);
+        border-radius:2px;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:25px;
+        background:white;
+        color:#333;
+        border-radius:15px;
+        overflow:hidden;
+        box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    th,td{
+        padding:15px;
+        text-align:left;
+        font-size:15px;
+    }
+
+    th{
+        background:linear-gradient(135deg,#667eea,#764ba2);
+        color:white;
+    }
+
+    tr:nth-child(even){
+        background:#f2f2f2;
+    }
+
+    tr:hover{
+        background:#e8e8e8;
+        transition:0.2s;
+    }
+
+    .status{
+        padding:6px 14px;
+        border-radius:20px;
+        font-size:13px;
+        font-weight:600;
+        display:inline-block;
+    }
+
+    .returned{
+        background:#d4ffd4;
+        color:#067a06;
+    }
+
+    .issued{
+        background:#fff3cd;
+        color:#a07900;
+    }
+
+    .overdue{
+        background:#ffd6d6;
+        color:#b40000;
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div id="logo" style="font-size:26px;font-weight:700;">📚 CODE CREW LIBRARY</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="issue.html" class="active">Issued Books</a></li>
+            <li><a href="ebook.html">E-Library</a></li>
+            <li><a href="help1.html">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile">
+        <a href="dashboard.html" style="color:white;text-decoration:none;">
+            <img src="logo.jpg" style="width:35px;height:35px;border-radius:50%;margin-right:10px;">
+            CODE CREW
+        </a>
+    </div>
+</header>
+
+<div class="container">
+    <h1>Issued Books</h1>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Book Title</th>
+            <th>Author</th>
+            <th>Issued On</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+
+        <!-- Row 1 -->
+        <tr>
+            <td>1</td>
+            <td>The Hobbit</td>
+            <td>J. R. R. Tolkien</td>
+            <td>2025-01-10</td>
+            <td>2025-01-25</td>
+            <td><span class="status overdue">Overdue</span></td>
+        </tr>
+
+        <!-- Row 2 -->
+        <tr>
+            <td>2</td>
+            <td>Atomic Habits</td>
+            <td>James Clear</td>
+            <td>2025-02-01</td>
+            <td>2025-02-15</td>
+            <td><span class="status issued">Issued</span></td>
+        </tr>
+
+        <!-- Row 3 -->
+        <tr>
+            <td>3</td>
+            <td>Harry Potter and the Sorcerer's Stone</td>
+            <td>J.K. Rowling</td>
+            <td>2024-12-20</td>
+            <td>2025-01-05</td>
+            <td><span class="status returned">Returned</span></td>
+        </tr>
+
+        <!-- Row 4 -->
+        <tr>
+            <td>4</td>
+            <td>Sapiens</td>
+            <td>Yuval Noah Harari</td>
+            <td>2025-01-18</td>
+            <td>2025-02-02</td>
+            <td><span class="status issued">Issued</span></td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

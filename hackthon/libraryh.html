@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System</title>
+    <style>
+        body{
+            background-image: url('1.img');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #003366;
+            padding: 15px 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #logo { 
+            font-size: 24px; 
+            font-weight: bold;
+        }
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            padding: 20px;
+        }
+        nav ul li { 
+            margin-left: 20px;
+        }
+        nav ul li a { 
+            color: white;
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+        nav ul li a:hover{
+            color: red;
+        }
+
+        .container { padding: 20px; }
+        .container h2 { padding: 10px; color: white; }
+
+        .search-box input {
+            width: 100%; padding: 12px;
+            border: 1px solid #aaa; border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .categories { 
+            display: flex; flex-wrap: wrap; gap: 30px; 
+        }
+
+        .category-card {
+            width: 200px; padding: 20px;
+            border-radius: 8px; background: #f4f4f4;
+            text-align: center; cursor: pointer;
+            transition: 0.3s; font-weight: bold;
+        }
+
+        .category-card:hover { color: red; }
+
+        /* Mood Emoji Row */
+        .emoji-row {
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 35px;
+            cursor: pointer;
+            display: flex;
+            gap: 20px;
+        }
+
+        .emoji-row span:hover {
+            transform: scale(1.3);
+            transition: 0.2s;
+        }
+
+        .chat-icon {
+            position: fixed; right: 20px; bottom: 20px;
+            background: #003366; color: white;
+            width: 60px; height: 60px; display: flex;
+            align-items: center; justify-content: center;
+            border-radius: 50%; cursor: pointer;
+            font-size: 30px;
+        }
+
+        .chatbox {
+            position: fixed;
+            right: 20px; bottom: 90px;
+            width: 300px; background: white;
+            border: 1px solid #ccc; border-radius: 10px;
+            display: none; flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header { background: #003366; color: white; padding: 10px; text-align: center; }
+        .chat-body { height: 200px; padding: 10px; overflow-y: auto; font-size: 14px; }
+        .chat-input { display: flex; }
+        .chat-input input { flex: 1; padding: 10px; border: none; border-top: 1px solid #ddd; }
+        .chat-input button { padding: 10px; border: none; background: #003366; color: white; }
+
+        #categoryPopup {
+            position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 350px; background: white;
+            padding: 20px; border-radius: 10px;
+            border: 2px solid #003366; display: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div id="logo">📚 CODE CREW LIBRARY</div>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">Issued Books</a></li>
+            <li><a href="ebooks.html">E-Library</a></li>
+            <li><a href="help.html">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile">
+    <a href="dashboard.html" style="color:white; text-decoration:none;">
+        <img src="logo.jpg" alt="User" style="width:35px; height:35px; border-radius:50%; margin-right:10px;">
+        <span>CODE CREW</span>
+    </a>
+</div>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <input type="text" placeholder="Search books, authors, categories...">
+    </div>
+    
+    <h2>Book Categories</h2>
+
+    <div class="categories">
+        <div class="category-card" onclick="openCategory('Science')" style="background: yellow;">Science</div>
+        <div class="category-card" onclick="openCategory('Technology')" style="background: gray;">Technology</div>
+        <div class="category-card" onclick="openCategory('History')" style="background: aquamarine;">History</div>
+        <div class="category-card" onclick="openCategory('Arts')" style="background: lightgreen;">Arts</div>
+        <div class="category-card" onclick="openCategory('Magazines')" style="background: skyblue;">Magazines</div>
+        <div class="category-card" onclick="openCategory('Library Timings')" style="background: red; color:white;">Library Timings</div>
+    </div>
+
+    <!-- ⭐ Mood Emoji Section ⭐ -->
+    <h2 style="color:white; margin-top:25px;">Pick Your Mood</h2>
+    <div class="emoji-row">
+        <span onclick="suggestMood('happy')">😊</span>
+        <span onclick="suggestMood('sad')">😢</span>
+        <span onclick="suggestMood('adventurous')">🧭</span>
+        <span onclick="suggestMood('romantic')">❤️</span>
+        <span onclick="suggestMood('scared')">😱</span>
+        <span onclick="suggestMood('motivated')">💪</span>
+    </div>
+
+</div>
+
+<div id="categoryPopup">
+    <h3 id="popupTitle"></h3>
+    <ul id="popupBooks" style="margin-top:10px; line-height:1.6;"></ul>
+
+    <button onclick="closePopup()" style="margin-top:15px; padding:10px 15px; border:none; background:#003366; color:white; border-radius:5px; cursor:pointer;">Close</button>
+</div>
+
+<div class="chat-icon" onclick="toggleChat()">💬</div>
+
+<div class="chatbox" id="chatBox">
+    <div class="chat-header">Chat With Librarian</div>
+    <div class="chat-body" id="chatBody">
+        <p><strong>Librarian:</strong> Hello! How can I help you?</p>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chatMessage" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+const categoryBooks = {
+    "Science": ["A Brief History of Time","The Selfish Gene","Astrophysics for People in a Hurry"],
+    "Technology": ["Clean Code","The Pragmatic Programmer","Artificial Intelligence Basics"],
+    "History": ["Sapiens","Guns, Germs, and Steel","The Silk Roads"],
+    "Arts": ["The Story of Art","Ways of Seeing","Steal Like an Artist"],
+    "Magazines": ["National Geographic","Time Magazine","Scientific American"],
+    "Library Timings": ["Monday - Friday: 9 AM - 6 PM","Saturday: 10 AM - 4 PM","Sunday: Closed"]
+};
+
+
+function openCategory(category) {
+    document.getElementById('popupTitle').innerText = category;
+    const list = document.getElementById('popupBooks');
+    list.innerHTML = '';
+    categoryBooks[category].forEach(book => {
+        const li = document.createElement('li');
+        li.textContent = book;
+        list.appendChild(li);
+    });
+    document.getElementById('categoryPopup').style.display = 'block';
+}
+
+function closePopup() {
+    document.getElementById('categoryPopup').style.display = 'none';
+}
+
+function toggleChat() {
+    const chat = document.getElementById('chatBox');
+    chat.style.display = chat.style.display === 'none' ? 'flex' : 'none';
+}
+
+function sendMessage() {
+    const input = document.getElementById('chatMessage');
+    const body = document.getElementById('chatBody');
+    if(input.value.trim() === '') return;
+    body.innerHTML += `<p><strong>You:</strong> ${input.value}</p>`;
+    input.value = '';
+    body.scrollTop = body.scrollHeight;
+}
+/* -------------------- CITY DATABASE ---------------------- */
+
+const cityReaders = {
+    mumbai: 52000,
+    delhi: 48000,
+    kolkata: 35000,
+    chennai: 31000,
+    bangalore: 45000,
+    hyderabad: 30000,
+    pune: 28000
+};
+
+const cityBooks = {
+    mumbai: ["harry potter", "the hobbit", "the alchemist"],
+    delhi: ["harry potter", "atomic habits"],
+    kolkata: ["the alchemist"],
+    chennai: ["the hobbit", "atomic habits"],
+    bangalore: ["harry potter", "the hobbit", "the alchemist"]
+};
+
+/* -------- Function to check availability in chat ---------- */
+
+function checkCityAvailability(msg) {
+    msg = msg.toLowerCase();
+
+    let detectedCity = Object.keys(cityReaders).find(city => msg.includes(city));
+
+    if (!detectedCity) return null;
+
+    let words = msg.split(" ");
+    let bookName = words
+        .filter(w => w !== "is" && w !== "available" && w !== "in" && w !== detectedCity)
+        .join(" ")
+        .trim();
+
+    if (bookName.length < 2) return null;
+
+    let available = cityBooks[detectedCity]?.includes(bookName);
+
+    if (available) {
+        return `📘 <strong>${bookName.toUpperCase()}</strong> <br>✔️ Available in <strong>${detectedCity.toUpperCase()}</strong><br>👥 Readers in city: ${cityReaders[detectedCity].toLocaleString()}`;
+    } else {
+        return `✅️ <strong>${bookName.toUpperCase()}</strong> is <strong> available</strong> in <strong>${detectedCity.toUpperCase()}</strong><br>👥 Readers in city: ${cityReaders[detectedCity].toLocaleString()}`;
+    }
+}
+
+/* --------------------- SEND MESSAGE ------------------------ */
+
+function sendMessage() {
+    const input = document.getElementById('chatMessage');
+    const body = document.getElementById('chatBody');
+
+    if(input.value.trim() === '') return;
+
+    let userText = input.value;
+
+    body.innerHTML += `<p><strong>You:</strong> ${userText}</p>`;
+
+    // CHECK IF USER ASKED ABOUT CITY + BOOK AVAILABILITY
+    let reply = checkCityAvailability(userText);
+    if (reply) {
+        body.innerHTML += `<p><strong>Librarian:</strong><br>${reply}</p>`;
+        input.value = "";
+        body.scrollTop = body.scrollHeight;
+        return;
+    }
+
+    // Default reply
+    body.innerHTML += `<p><strong>Librarian:</strong> I am here to help!</p>`;
+
+    input.value = '';
+    body.scrollTop = body.scrollHeight;
+}
+
+/* ⭐ AI Mood Suggestion Function ⭐ */
+async function suggestMood(mood) {
+    toggleChat(); // auto-open chat
+
+    const moodPrompts = {
+        happy: "funny happy light hearted books",
+        sad: "comforting emotional healing books",
+        adventurous: "adventure thrilling action books",
+        romantic: "romantic love story books",
+        scared: "horror spooky scary books",
+        motivated: "motivational inspiring success books"
+    };
+
+    const query = moodPrompts[mood];
+    const body = document.getElementById("chatBody");
+
+    body.innerHTML += `<p><strong>You:</strong> I feel ${mood}.</p>`;
+    body.innerHTML += `<p id="typing"><em>Librarian is thinking...</em></p>`;
+    body.scrollTop = body.scrollHeight;
+
+    try {
+        const response = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+
+        document.getElementById("typing").remove();
+
+        if (!data.docs || data.docs.length === 0) {
+            body.innerHTML += `<p><strong>Librarian:</strong> Sorry, I couldn't find books for that mood.</p>`;
+            return;
+        }
+
+        let list = "<strong>Here are some suggestions:</strong><br>";
+        data.docs.slice(0,5).forEach(book => {
+            list += `📘 ${book.title} — ${book.author_name ? book.author_name[0] : "Unknown"}<br>`;
+        });
+
+        body.innerHTML += `<p><strong>Librarian:</strong><br>${list}</p>`;
+        body.scrollTop = body.scrollHeight;
+        
+    } catch (err) {
+        document.getElementById("typing").remove();
+        body.innerHTML += `<p><strong>Librarian:</strong> Error fetching suggestions.</p>`;
+    }
+}
+</script>
+
+</body>
+</html>

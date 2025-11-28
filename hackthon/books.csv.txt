@@ -1,0 +1,9 @@
+Book Name,Author,Available
+The Alchemist,Paulo Coelho,Yes
+A Brief History of Time,Stephen Hawking,No
+Clean Code,Robert C. Martin,Yes
+The Art of War,Sun Tzu,Yes
+Harry Potter and the Sorcerer's Stone,J.K. Rowling,No
+The Great Gatsby,F. Scott Fitzgerald,Yes
+Wings of Fire,A. P. J. Abdul Kalam,Yes
+The Intelligent Investor,Benjamin Graham,No

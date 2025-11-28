@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Library Assistant</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-header img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid #4A90E2;
+            object-fit: cover;
+        }
+
+        h2 {
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .info-section {
+            margin: 20px 0;
+        }
+
+        .info-section h3 {
+            margin-bottom: 10px;
+            color: #4A90E2;
+        }
+
+        .info-box {
+            background: #f8f8f8;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #4A90E2;
+        }
+
+        .password-section {
+            margin: 20px 0;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #4A90E2;
+        }
+
+        .btn-edit {
+            width: 100%;
+            background: #4A90E2;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .btn-edit:hover {
+            background: #3b7ac1;
+        }
+
+        .password-status {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .password-status.valid {
+            color: #28a745;
+        }
+
+        .password-status.invalid {
+            color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+    <div class="profile-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile Picture">
+        <h2 id="userName">shiv</h2>
+        <p id="userEmail">shiv@gmail.com</p>
+    </div>
+
+    <div class="info-section">
+        <h3>Account Details</h3>
+        <div class="info-box">
+            <b>Member ID:</b> LBR-10293
+        </div>
+        <div class="info-box">
+            <b>Membership Type:</b> Premium
+        </div>
+        <div class="info-box">
+            <b>Joined:</b> March 12, 2024
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h3>Reading Stats</h3>
+        <div class="info-box">
+            <b>Total Books Read:</b> 47
+        </div>
+        <div class="info-box">
+            <b>Currently Reading:</b> Atomic Habits
+        </div>
+        <div class="info-box">
+            <b>Favorite Genre:</b> Mystery / Self Improvement
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h3>Contact Info</h3>
+        <div class="info-box">
+            <b>City:</b> Mumbai
+        </div>
+        <div class="info-box">
+            <b>Phone:</b> +91 98765 43210
+        </div>
+    </div>
+
+    <div class="password-section">
+        <h3>Security</h3>
+        <div class="info-box">
+            <input type="password" class="password-input" id="profilePassword" placeholder="Enter password to verify access" maxlength="20">
+            <div class="password-status" id="passwordStatus"></div>
+        </div>
+    </div>
+
+    <button class="btn-edit" onclick="verifyPassword()">Verify & Edit Profile</button>
+</div>
+
+<script>
+function verifyPassword() {
+    const password = document.getElementById('profilePassword').value;
+    const status = document.getElementById('passwordStatus');
+    
+    // Simple password verification (in production, use secure server-side validation)
+    if (password === 'library123') {
+        status.textContent = 'Password verified! Edit mode activated.';
+        status.className = 'password-status valid';
+        // Here you would enable edit functionality
+        alert('Access granted! Profile editing unlocked.');
+    } else {
+        status.textContent = 'Incorrect password. Please try again.';
+        status.className = 'password-status invalid';
+    }
+}
+
+document.getElementById('profilePassword').addEventListener('input', function() {
+    const status = document.getElementById('passwordStatus');
+    if (this.value.length > 0) {
+        status.textContent = 'Type password to verify access...';
+        status.className = 'password-status';
+    } else {
+        status.textContent = '';
+    }
+});
+</script>
+
+</body>
+</html>

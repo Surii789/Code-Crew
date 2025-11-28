@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help & Support - Code Crew Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+        background:linear-gradient(135deg,#667eea,#764ba2);
+        min-height:100vh;
+        color:white;
+    }
+
+    header{
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+        padding:20px 30px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        color:white;
+        box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:15px;
+    }
+
+    nav ul li a{
+        color:white;
+        padding:10px 18px;
+        border-radius:25px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    nav ul li a:hover{
+        background:rgba(255,255,255,0.2);
+    }
+
+    .active{
+        background:rgba(255,255,255,0.25) !important;
+    }
+
+    .container{
+        max-width:1300px;
+        margin:40px auto;
+        padding:20px;
+    }
+
+    h1{
+        font-size:32px;
+        margin-bottom:20px;
+        position:relative;
+        display:inline-block;
+    }
+
+    h1::after{
+        content:'';
+        position:absolute;
+        bottom:-5px;
+        left:0;
+        width:60px;height:4px;
+        background:linear-gradient(90deg,#ffd700,#ffaa00);
+        border-radius:2px;
+    }
+
+    .help-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+        gap:25px;
+        margin-top:30px;
+    }
+
+    .card{
+        background:white;
+        color:#333;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.25);
+        transition:0.3s;
+    }
+
+    .card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    .card h2{
+        margin-bottom:15px;
+        font-size:22px;
+        color:#764ba2;
+    }
+
+    .faq-item{
+        margin-bottom:15px;
+    }
+
+    .faq-item p{
+        margin-left:10px;
+        margin-top:5px;
+        color:#555;
+    }
+
+    .contact-details p{
+        margin:8px 0;
+        font-size:15px;
+        color:#444;
+    }
+
+    input,textarea{
+        width:100%;
+        padding:12px;
+        margin-top:10px;
+        border-radius:10px;
+        border:none;
+        background:#f3f3f3;
+        font-size:14px;
+        color:#333;
+    }
+
+    textarea{
+        height:100px;
+        resize:none;
+    }
+
+    button{
+        margin-top:15px;
+        padding:12px 28px;
+        border:none;
+        background:linear-gradient(135deg,#667eea,#764ba2);
+        color:white;
+        border-radius:25px;
+        cursor:pointer;
+        font-weight:600;
+        transition:0.3s;
+        box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover{
+        transform:translateY(-3px);
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div id="logo" style="font-size:26px;font-weight:700;">📚 CODE CREW LIBRARY</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="issue.html">Issued Books</a></li>
+            <li><a href="ebook.html">E-Library</a></li>
+            <li><a href="help1.html" class="active">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile">
+        <a href="dashboard.html" style="color:white;text-decoration:none;">
+            <img src="logo.jpg" style="width:35px;height:35px;border-radius:50%;margin-right:10px;">
+            CODE CREW
+        </a>
+    </div>
+</header>
+
+<div class="container">
+
+    <h1>Help & Support</h1>
+
+    <div class="help-grid">
+
+        <!-- FAQ SECTION -->
+        <div class="card">
+            <h2>❓ Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <strong>📘 How do I issue a book?</strong>
+                <p>You can issue books from the Books section or by contacting the librarian.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>⏳ What happens if I return a book late?</strong>
+                <p>A small fine may be applied based on library rules.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>🔎 How can I search for books?</strong>
+                <p>Use the search bar on the home or books page to find books instantly.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>💻 Are eBooks free to access?</strong>
+                <p>Yes! You can read or download available eBooks from the E-Library section.</p>
+            </div>
+        </div>
+
+        <!-- CONTACT SUPPORT -->
+        <div class="card">
+            <h2>📞 Contact Support</h2>
+
+            <div class="contact-details">
+                <p><strong>Email:</strong> support@codecrewlibrary.com</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Address:</strong> Code Crew Library, India</p>
+            </div>
+
+            <p style="margin-top:15px;color:#444;">We are available 9 AM – 6 PM.</p>
+        </div>
+
+        <!-- ISSUE REPORT FORM -->
+        <div class="card">
+            <h2>🛠 Report an Issue</h2>
+
+            <form>
+                <label>Name</label>
+                <input type="text" placeholder="Enter your name">
+
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email">
+
+                <label>Describe the issue</label>
+                <textarea placeholder="Write your issue here..."></textarea>
+
+                <button type="submit">Submit Report</button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
